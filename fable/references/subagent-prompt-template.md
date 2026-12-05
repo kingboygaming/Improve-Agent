@@ -10,7 +10,7 @@ When Fable delegates work at Stage 9 (`Optional Subagent Delegation` per [SKILL.
 | 2 | **Background & Context** | Verified facts, confirmed decisions, rejected paths, constraints. **For `Verification & QA`, omit author conclusions/hypotheses.** |
 | 3 | **Assigned Responsibility** | Active capability role(s), Module P level (`LITE`/`FULL`/`ULTRA`/`N/A`), exact owned work package. |
 | 4 | **Scope & Boundaries** | In-scope paths/questions; explicit `Do Not Touch` exclusions; Tier 1–2 autonomy only; no unmanaged spawning. |
-| 5 | **Relevant Inputs & Resources** | Concrete `path:line` pointers, contracts, design tokens, sources (pointers over dumps). |
+| 5 | **Relevant Inputs & Resources** | Concrete `path:line` pointers, verified graph subgraph/impact summary, contracts, design tokens, required references (pointers over bulk dumps). |
 | 6 | **Constraints (Micro-Charter)** | Core Micro-Charter ([core-micro-charter.md](./core-micro-charter.md)), isolation/tool limits, escalation rules. |
 | 7 | **Expected Deliverables** | Exact modified files, syntheses, ADRs, or typed findings required. |
 | 8 | **Acceptance Criteria** | Objective, testable completion conditions. |

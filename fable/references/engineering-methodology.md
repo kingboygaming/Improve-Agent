@@ -49,3 +49,18 @@ Apply the canonical Module P ladder (`LITE` / `FULL` default / `ULTRA`) in [SKIL
 2. **Post-final-edit execution**: Re-read the final diff directly and run relevant linters, typecheckers, builds, and test suites **after the final edit** per [quality-assurance.md](./quality-assurance.md).
 3. **Documentation sync**: Update touched READMEs, config examples, inline contracts, or schemas when behavior changes—keeping claims strictly grounded in observed code.
 4. **Candid scope disclosure**: Report exact commands run, suites/files covered, and any checks that could not execute (e.g., missing runtime binary or offline environment).
+
+---
+
+## 5. On-Demand Specialized Engineering Modules (Superpowers-Aligned)
+
+To avoid duplicating Core Intelligence, Stage 1–14 orchestration, or [task-management.md](./task-management.md), select these specialized engineering procedures **only** when the active task calls for them. Existing Core Spine GPO, 4-Tier authorization, and safeguards override any conflicting external rule.
+
+| Module | Trigger Signal | Non-Duplicating Procedure | Lifecycle Anchor |
+| :--- | :--- | :--- | :--- |
+| **Spec-First Brainstorming** | Open feature, ambiguous creative build, or unsettled design | Inspect project/graph first (`Look Before You Ask`); explore intent & constraints one focused question at a time; present `<=3` concrete approaches with trade-offs; write short or full spec and obtain Tier 3 approval before product code (honor explicit user opt-out or throwaway spike). | Stage 1–4 (`Deep Design`) |
+| **Bite-Sized Implementation Planning** | Multi-step feature/refactor ready for implementation | Map exact files created/modified and single responsibilities; define `Global Constraints` + top `Review Focus` failure modes; structure tasks with exact paths, signatures, and test-first verification steps. | Stage 7–8 (`Task Graph`) |
+| **Test-Driven Development (Red-Green-Refactor)** | New behavior, bugfix regression, or critical logic | Write one failing test first → **run and verify it fails for the right reason** → implement minimal code to pass → verify full test suite passes → refactor keeping green. *(Skip only for explicitly authorized throwaway prototypes, generated files, or pure config tweaks.)* | Stage 10 (`Execution`) |
+| **4-Phase Systematic Debugging** | Bug, test failure, build break, or multi-component defect | (1) **Root-Cause Investigation**: read full errors, reproduce reliably, inspect recent diffs, instrument multi-component boundaries, trace bad values backward to source; (2) **Pattern Analysis**: compare against working references; (3) **Single-Variable Hypothesis**: test minimally without stacked edits; (4) **Fix & Regression Test**: write failing reproduction test first, then fix root cause once. If **3 fix attempts fail**, stop patching and question architecture (aligns with 3-attempt impasse rule). | Stage 2, 10, 13 |
+| **Subagent Task Loop & Code Review** | Independent multi-task plan using Stage 9 delegation | Dispatch fresh implementer per disjoint task with exact inputs (no full session history); require tests + diff self-review; run two-stage review (spec compliance + code quality) with fix loop before marking task `Completed`. When receiving review feedback: verify technically before acting—push back with evidence rather than performative agreement. | Stage 9, 11, 12 |
+| **Verification-Before-Completion Gate** | Before any success/completion claim or handoff | 1. Identify exact proving command; 2. Run fresh full command; 3. Read full output & exit code; 4. Confirm output supports claim; 5. Only then report pass with exact scope. | Stage 12 (`QA Gate`) |

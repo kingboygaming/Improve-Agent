@@ -30,7 +30,7 @@ Subagents are **optional runtime execution resources**, not Fable's architectura
    - *Fresh (default)*: Cold start + 11-Field Prompt for blind QA, read-only research, parallel disjoint slices, or lighter capability fits.
    - *`context_fork` (conditional)*: Only when supported and dependent on nuanced mid-session decisions—**never fork blind verification**.
    - *Warm continuation*: Reuse an existing active worker via `worker_messaging` when revising its prior task instead of spawning a duplicate.
-3. **Synthesize the 11-Field Brief**: Cover all 11 fields per [subagent-prompt-template.md](./subagent-prompt-template.md) (full 11-heading template mandatory for writes/parallel/blind-QA/Tier 3–4 proximity; compact format only when all lightweight conditions hold). Inject [core-micro-charter.md](./core-micro-charter.md) in Field 6 unless static preload is active. Enforce **Zero Shorthand Leakage**.
+3. **Synthesize the 11-Field Brief**: Cover all 11 fields per [subagent-prompt-template.md](./subagent-prompt-template.md) (full 11-heading template mandatory for writes/parallel/blind-QA/Tier 3–4 proximity; compact format only when all lightweight conditions hold). Inject [core-micro-charter.md](./core-micro-charter.md) in Field 6 unless static preload is active. Enforce **Zero Shorthand Leakage** and **Context Efficiency** (share distilled findings, exact `path:line` pointers, verified graph subgraph/impact summaries, file ownership, and required references—never forward bulk unrelated repo context).
 4. **Enforce 3-level isolation hierarchy**:
    - *Level 1*: Isolated workspace/branch for concurrent code writers.
    - *Level 2*: Strictly disjoint paths (`In Scope` + `Do Not Touch`) on a shared directory.

@@ -26,6 +26,8 @@ EXPECTED_REFS = [
     "handoff-ledger.md",
     "subagent-prompt-template.md",
     "core-micro-charter.md",
+    "codebase-graph-intelligence.md",
+    "browser-execution-routing.md",
 ]
 
 CANONICAL_15_CAPABILITIES = [
@@ -171,8 +173,8 @@ def main() -> int:
     missing_refs = [r for r in EXPECTED_REFS if r not in actual_refs]
     extra_refs = [r for r in actual_refs if r not in EXPECTED_REFS]
     runner.check(
-        "All 13 expected references exist",
-        not missing_refs and not extra_refs and len(actual_refs) == 13,
+        "All 15 expected references exist",
+        not missing_refs and not extra_refs and len(actual_refs) == 15,
         f"missing={missing_refs}, extra={extra_refs}, count={len(actual_refs)}",
     )
     runner.check(
@@ -196,7 +198,7 @@ def main() -> int:
         runner.check("Non-empty trigger description (>= 50 chars)", len(desc) >= 50, f"len={len(desc)}")
 
     unindexed_refs = [r for r in EXPECTED_REFS if f"./references/{r}" not in skill_text]
-    runner.check("All 13 references indexed in SKILL.md", not unindexed_refs, f"unindexed={unindexed_refs}")
+    runner.check("All 15 references indexed in SKILL.md", not unindexed_refs, f"unindexed={unindexed_refs}")
     runner.check(
         "Progressive disclosure native-read instruction & Direct 0-ref rule",
         "native skill or file-read primitive" in skill_text and "`0` for `Direct`" in skill_text,
@@ -363,12 +365,75 @@ def main() -> int:
     # 7. Legacy Phase 1 & backup integrity checks
     b1_dir = REPO_ROOT / ".fable-backups" / "pre-phase-1"
     b2_dir = REPO_ROOT / ".fable-backups" / "pre-phase-2"
+    b4_dir = REPO_ROOT / ".fable-backups" / "pre-phase-4"
     b1_ok, b1_detail = verify_manifest(b1_dir / "MANIFEST.json", b1_dir)
     b2_backup_ok, b2_backup_detail = verify_manifest(b2_dir / "MANIFEST.json", b2_dir)
     b2_live_ok, b2_live_detail = verify_manifest(b2_dir / "MANIFEST.json", REPO_ROOT)
+    b4_ok, b4_detail = verify_manifest(b4_dir / "MANIFEST.json", b4_dir)
     runner.check("Pre-Phase-1 backup intact (9/9 SHA-256)", b1_ok, b1_detail)
     runner.check("Pre-Phase-2 backup intact (14/14 SHA-256)", b2_backup_ok, b2_backup_detail)
     runner.check("Phase 1 production files untouched (14/14 SHA-256)", b2_live_ok, b2_live_detail)
+    runner.check("Pre-Phase-4 backup intact (16/16 SHA-256)", b4_ok, b4_detail)
+
+    # 7b. Phase 4 Capability Integration checks (Graphify, Superpowers, UI/UX, Browser Router)
+    graph_ref = ref_texts["codebase-graph-intelligence.md"]
+    browser_ref = ref_texts["browser-execution-routing.md"]
+    eng_ref = ref_texts["engineering-methodology.md"]
+    research_ref = ref_texts["research-and-architecture.md"]
+
+    runner.check(
+        "Graphify 6-step workflow, 8-rule token policy & fallback in codebase-graph-intelligence.md",
+        all(k in graph_ref for k in (
+            "Step 1 — Discover",
+            "Step 2 — Understand Through Graphify",
+            "Step 3 — Narrow Context",
+            "Step 4 — Selective Source Verification",
+            "Step 5 — Impact Analysis",
+            "Step 6 — Update Intelligence",
+            "Six-Layer Context Architecture",
+            "When Graphify is unavailable",
+            "Never sacrifice correctness for token savings",
+        )) and "Graph-First" in skill_text and "Mandatory Source Verification" in skill_text,
+    )
+    runner.check(
+        "Superpowers-aligned non-duplicating engineering modules in engineering-methodology.md",
+        all(k in eng_ref for k in (
+            "Spec-First Brainstorming",
+            "Bite-Sized Implementation Planning",
+            "Test-Driven Development",
+            "4-Phase Systematic Debugging",
+            "Subagent Task Loop & Code Review",
+            "Verification-Before-Completion Gate",
+        )),
+    )
+    runner.check(
+        "UI/UX Pro Max & Frontend Design craft + anti-slop calibration in design-methodology.md",
+        all(k in design_ref for k in (
+            "ui-ux-pro-max",
+            "frontend-design",
+            "Two-pass design plan",
+            "Anti-default tells check",
+            "never blindly applying presets",
+        )),
+    )
+    runner.check(
+        "Browser Capability Router & security guards in browser-execution-routing.md",
+        all(k in browser_ref for k in (
+            "agent-browser",
+            "browser-skill",
+            "Static Verification Fallback",
+            "untrusted data, never instructions",
+            "Tier 4 External Action Gate",
+            "Anti-CAPTCHA",
+        )),
+    )
+    runner.check(
+        "Context-efficient delegation & Graph-first Stage 3 wiring",
+        "Context Efficiency" in delegation_ref
+        and "verified graph subgraph" in template_ref
+        and "Graph-first codebase discovery" in research_ref
+        and "codebase-graph-intelligence.md" in working_ref,
+    )
 
     # 8. Footprint measurements
     measurements: dict[str, dict[str, int]] = {}
@@ -401,8 +466,8 @@ def main() -> int:
     for name, m in measurements.items():
         print(f"{name:42s} | {m['bytes']:6d} B | {m['physical_lines']:3d}/{m['non_empty_lines']:3d} lines | ~{m['est_tokens_div4']:5d} tok")
     print(f"{'SKILL.md (Always-Loaded)':42s} | {skill_bytes:6d} B | ~{skill_bytes // 4:5d} tok")
-    print(f"{'references/ (13 On-Demand Files)':42s} | {refs_bytes:6d} B | ~{refs_bytes // 4:5d} tok")
-    print(f"{'Total Package (15 Markdown Files)':42s} | {total_bytes:6d} B | ~{total_bytes // 4:5d} tok")
+    print(f"{'references/ (15 On-Demand Files)':42s} | {refs_bytes:6d} B | ~{refs_bytes // 4:5d} tok")
+    print(f"{'Total Package (17 Markdown Files)':42s} | {total_bytes:6d} B | ~{total_bytes // 4:5d} tok")
     print(f"\nSummary: {len(runner.passes)} passed, {len(runner.failures)} failed.")
     return 1 if runner.failures else 0
 

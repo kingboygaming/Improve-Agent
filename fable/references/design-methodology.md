@@ -87,3 +87,21 @@ Embedded baseline craft principles above (restrained purposeful motion, tactile 
 1. **Motion & Tactility Slot (Emil Kowalski)**: Micro-interaction timing, spring physics, gesture ergonomics, and transition restraint.
 2. **Layout & Typographic Rigor Slot (Impeccable Design)**: Grid systems, optical alignment, typographic scale ratios, and polish checklists.
 3. **Aesthetic Curation & Anti-Slop Slot (Taste Skills)**: Curated visual restraint rules and domain-specific anti-pattern filters.
+
+---
+
+## 6. Design Intelligence Data, Anti-Slop Calibration & Live Verification
+
+Pair Fable's 4-Pillar Design Thinking with structured design-system reasoning and anti-template craft—**never blindly applying presets** without first reasoning about product, audience, platform, and constraints:
+
+1. **Structured Design-System Retrieval (`ui-ux-pro-max` engine, when installed)**:
+   - After completing Context-First inspection (§1) and extracting product type, audience, style keywords, and actual detected stack (from `package.json`, `pubspec.yaml`, etc.—never guessing a stack), query the local `ui-ux-pro-max` search script (`scripts/search.py`) using the smallest sufficient mode:
+     - New screen/page/system → `--design-system` (optionally `--variance`, `--motion`, `--density`, `--rtl`, `--tokens dtcg|css`, or `--persist --output-dir <project-root>` to write `MASTER.md` + `pages/`, reading any existing `MASTER.md` first and never passing `--force` without authorization).
+     - Specific UX/accessibility/component question → explicit `--domain` (`ux`, `typography`, `color`, `style`, `chart`, `icons`, `gsap`, `web`, `react`).
+     - Known implementation framework → `--stack <stack>`.
+   - If search returns empty/off-topic, retry once with narrowed terms; if still empty, fall back to built-in §2 defaults and state that fallback candidly.
+2. **Distinctive Visual Craft & Anti-Slop Calibration (`frontend-design` discipline)**:
+   - **Two-pass design plan**: Before coding UI, draft a compact plan (4–6 named hex colors, 1–2 distinct typefaces + scale, layout concept + alignment, unique design principle) and critique it against the brief—revise any trait that reads like a generic default for unrelated projects.
+   - **Anti-default tells check**: Avoid unmotivated AI clichés (identical SaaS rounded-card grids with uniform shadows, decorative `01 / 02 / 03` numbering on non-sequential content, tracked-out ALL-CAPS eyebrows above every heading, scattershot section fade-ins, or generic gradient washes). Let one deliberate focal element carry boldness while keeping surrounding chrome quiet.
+   - **CSS & copy rigor**: Guard CSS selector specificity against conflicting layout vs. CTA padding/margin rules. Write active-voice, user-perspective microcopy with consistent action verbs across triggers and feedback, and treat empty/error states as clear next-step guidance.
+3. **Live Visual Verification Handoff**: When browser tools are available, verify rendered output, responsive viewports, focus order, and 4 states via [browser-execution-routing.md](./browser-execution-routing.md).

@@ -26,7 +26,9 @@ fable/
     ├── design-quality-rubric.md               # 9-Dimension Design Quality evaluation & honesty rules
     ├── handoff-ledger.md                      # 5-Part Handoff Ledger for Tier 3-4 pauses, impasses, and compaction
     ├── subagent-prompt-template.md            # Canonical 11-Field Execution Brief (full & conditional compact)
-    └── core-micro-charter.md                # Compact Core Intelligence Micro-Charter for cold-start workers & M3 fallback
+│   ├── core-micro-charter.md                  # Compact Core Intelligence Micro-Charter for cold-start workers & M3 fallback
+│   ├── codebase-graph-intelligence.md         # 6-step Graph-First workflow, 8-rule token policy, fallback & staleness checks
+│   └── browser-execution-routing.md           # Browser capability router, snapshot/ref verification, auth/origin boundaries
 ```
 
 ---
@@ -34,8 +36,8 @@ fable/
 ## Architectural Highlights
 
 1. **Single Entrypoint (`fable/SKILL.md`)**: Co-locates Core Intelligence (GPO 1–7, 4-Tier model, epistemic/security safeguards, 4-Pillar Design Thinking, Module P, Module Q, Cognitive Integrity) and Internal Orchestration (14-stage lifecycle, proportional scaling, capability routing, task graphs, conflict arbitration, recovery) in one always-loaded spine.
-2. **Internal Capability Domains (Not Separate Skills)**: Research & Analysis, System Architecture, Product & UI/UX Design, Software Engineering, Verification & QA, Planning & Task Management, Delegation & Resource Management, Recovery & Adaptive Execution, and Communication & Reporting are selected and composed automatically inside `fable`.
-3. **Progressive Disclosure**: `SKILL.md` stays lean while 13 focused `./references/*.md` files load selectively only when task signals trigger them (`0` for Direct tasks, `1–4` for Standard, `3–5` for Deep Design or Delegated work). None of the internal references use the `SKILL.md` filename.
+2. **Internal Capability Domains (Not Separate Skills)**: Research & Analysis, System Architecture, Product & UI/UX Design, Software Engineering, Verification & QA, Planning & Task Management, Delegation & Resource Management, Recovery & Adaptive Execution, and Communication & Reporting are selected and composed automatically inside `improve-agent`, with on-demand Graphify, specialized engineering, design intelligence, and browser routing modules.
+3. **Progressive Disclosure**: `SKILL.md` stays lean while 15 focused `./references/*.md` files load selectively only when task signals trigger them (`0` for Direct tasks, `1–4` for Standard, `3–5` for Deep Design or Delegated work). None of the internal references use the `SKILL.md` filename.
 4. **Inline-First, Subagent-Optional**: Executes completely in a single thread by default; invokes Stage 9 subagents only when isolation, true parallel throughput, context protection, blind QA, or host sandboxes yield net value.
 
 ---
