@@ -27,6 +27,7 @@ Probe the workspace before reading source directories wholesale:
 2. Check for an existing codebase graph (`graphify-out/graph.json`, `graphify-out/GRAPH_REPORT.md`, `graphify-out/manifest.json`, `graphify-out/wiki/index.md`).
 3. Probe available Graphify execution paths (prefer FABLE internal engine):
    - **FABLE internal engine (default):** `modules/graphify/engine/graphify` via wrapper `modules/graphify/scripts/graphify_run.ps1|.cmd` or `python -m graphify` with `PYTHONPATH=<fable>/modules/graphify/engine` and `GRAPHIFY_PYTHON=<fable>/modules/graphify/.venv/Scripts/python.exe` (or env overrides `GRAPHIFY_ENGINE`/`GRAPHIFY_PYTHON`).
+   - **First-time local setup (once):** run `modules/graphify/setup.ps1` to create `modules/graphify/.venv` and install pinned deps. Probe readiness: `python modules/graphify/scripts/graphify_probe.py <project>`. If probe reports missing deps/engine, do not treat graph as usable.
    - **MCP tools** (e.g., `query_graph`, `affected`, `get_node`, `get_neighbors`, `get_section`, `get_community`, `god_nodes`, `graph_stats`, `shortest_path`, `import_cycles`), if exposed by the host.
    - **CLI** (`graphify query`, `graphify path`, `graphify explain`, `graphify update`, `graphify hook status`), if on `PATH`.
    - **Python library + `networkx` fallback**: `graphify` package modules (`detect`, `serve`, `affected`, `benchmark`, `cluster`, `analyze`) or direct `networkx` traversal over `graphify-out/graph.json`. Note: AST extraction (`graphify.extract`) requires `tree-sitter` bindings; querying an existing `graph.json` requires only `networkx`.
@@ -101,5 +102,6 @@ When delegating at Stage 9, forward **distilled findings + verified `source_file
   3. Report transparently in verification/notes that Graphify acceleration was unavailable (and exact reason if probed, e.g., missing index or `tree-sitter` dependency).
 - **When the graph is stale or incomplete**:
   1. Detect staleness via `manifest.json` hash/mtime drift, modified files newer than `graph.json`, or `GRAPH HEALTH WARNING` diagnostics.
-  2. Refresh incrementally (`--update`) when supported; if not refreshable, treat stale regions as untrusted hints and verify all critical callers/edges directly in source.
+  2. Refresh incrementally (`update <project>`) when supported. If refresh fails (missing deps/reconcile/cache error), **do not treat the existing graph as current**: report the failure, retry with `update --force` only when a safe full rebuild is appropriate, otherwise mark graph stale/unavailable and fall back to direct source inspection.
+  3. If not refreshable, treat stale regions as untrusted hints and verify all critical callers/edges directly in source.
 - **Measurement discipline**: Evaluate graph value via files inspected, files fully read, symbol queries run, estimated exploration input tokens, architecture discovery time, dependency accuracy, missed files, and regression rate—never by tool-call count alone.
