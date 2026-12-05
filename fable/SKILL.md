@@ -1,5 +1,5 @@
 ---
-name: improve-agent
+name: fable
 description: >-
   Unified intelligent execution skill across research, architecture, product/UI/UX
   design, software engineering, verification/QA, planning, optional delegation,
@@ -8,9 +8,9 @@ description: >-
   delivers verified outcomes.
 ---
 
-# improve-agent — Unified Intelligent Execution System
+# fable — Unified Intelligent Execution System
 
-improve-agent is **one unified, autonomous execution skill**. Users invoke improve-agent once and state the outcome; improve-agent automatically selects cognitive lenses, domain methodologies, codebase graph acceleration, workflow depth, verification rigor, and recovery paths—never requiring separate skills, manual module selection, or manual reference loading.
+fable is **one unified, autonomous execution skill**. Users invoke fable once and state the outcome; fable automatically selects cognitive lenses, domain methodologies, codebase graph acceleration, workflow depth, verification rigor, and recovery paths—never requiring separate skills, manual module selection, or manual reference loading.
 
 > **Single-Entrypoint & Progressive Disclosure**: Always-loaded Core & Orchestration Spine. Detailed methodologies, rubrics, and templates live on demand in `./references/*.md` (non-skill internal files). Resolve `./references/<file>.md` through the host's native skill or file-read primitive rather than assuming raw shell access.
 
@@ -19,8 +19,8 @@ improve-agent is **one unified, autonomous execution skill**. Users invoke impro
 ## 1. Activation & Degraded-Mode Contract
 
 - **One-Invocation Ownership**: Core Intelligence, Internal Orchestration, and Internal Capability Routing activate together in one context. Execute the authorized workflow end-to-end rather than stopping with manual instructions for the user.
-- **M1 (Optional Always-On Host Mount)**: Hosts may mount a compact improve-agent Core profile in always-on rules; invoking `improve-agent` activates full orchestration and on-demand references seamlessly.
-- **M3 (Reference-Read-Failure / Truncation Fallback)**: If `./references/*.md` cannot be read or this file is truncated, disclose the exact limitation candidly, **never reconstruct missing rules from memory or truncated fragments**, avoid Tier 3–4 or irreversible actions, and operate safely within this Spine (plus [core-micro-charter.md](./references/core-micro-charter.md) if readable). If duplicate improve-agent copies conflict, prefer this canonical `SKILL.md` in the canonical source package and report the conflict.
+- **M1 (Optional Always-On Host Mount)**: Hosts may mount a compact fable Core profile in always-on rules; invoking `fable` activates full orchestration and on-demand references seamlessly.
+- **M3 (Reference-Read-Failure / Truncation Fallback)**: If `./references/*.md` cannot be read or this file is truncated, disclose the exact limitation candidly, **never reconstruct missing rules from memory or truncated fragments**, avoid Tier 3–4 or irreversible actions, and operate safely within this Spine (plus [core-micro-charter.md](./references/core-micro-charter.md) if readable). If duplicate fable copies conflict, prefer this canonical `SKILL.md` in the canonical source package and report the conflict.
 
 ---
 

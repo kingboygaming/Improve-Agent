@@ -1,6 +1,6 @@
 # Browser Execution & Routing Reference
 
-Optional browser execution intelligence and adapter router for `improve-agent`. Governs live website inspection, UI/UX verification, responsive checks, interaction testing, and browser-based research while preserving strict credential, session, and Tier 4 authorization boundaries. Core Spine rules live in [SKILL.md](../SKILL.md).
+Optional browser execution intelligence and adapter router for `fable`. Governs live website inspection, UI/UX verification, responsive checks, interaction testing, and browser-based research while preserving strict credential, session, and Tier 4 authorization boundaries. Core Spine rules live in [SKILL.md](../SKILL.md).
 
 ---
 
@@ -32,7 +32,7 @@ Browser execution is **optional** and activates only when live rendering, DOM/ac
    - Re-snapshot / `sync` after navigation, form submission, or human intervention.
    - On timeout, pending native dialog, or uncertain side-effect state (`effect_state: "unknown"`), inspect current state (`snapshot` / `bsk sync`) before acting—**never blindly repeat a mutating click or submit**.
    - Guard high-consequence DOM actions with explicit preconditions (`--expect` / state checks) when row recycling or dynamic button labels exist.
-3. **4-State & Responsive UI Verification**: When verifying UI built by `improve-agent`, check desktop + mobile viewports, zero console/page errors, keyboard focus/tab order, and **empty / loading / error / success** states post-final-edit.
+3. **4-State & Responsive UI Verification**: When verifying UI built by `fable`, check desktop + mobile viewports, zero console/page errors, keyboard focus/tab order, and **empty / loading / error / success** states post-final-edit.
 4. **Cleanup**: Always close or stop temporary agent browser sessions (`agent-browser close` / `bsk session stop`) when finished unless the user asked to keep them open.
 
 ---

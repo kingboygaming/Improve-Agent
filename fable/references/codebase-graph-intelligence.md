@@ -1,6 +1,6 @@
 # Codebase Graph Intelligence Reference (Graphify-First)
 
-First-class optional codebase intelligence workflow for `improve-agent`. Reduces unnecessary full-file reading and context consumption during codebase exploration, dependency tracing, architecture analysis, and impact assessment—while keeping direct source verification mandatory and never blocking when graph tooling is absent. Core Spine rules live in [SKILL.md](../SKILL.md).
+First-class optional codebase intelligence workflow for `fable`. Reduces unnecessary full-file reading and context consumption during codebase exploration, dependency tracing, architecture analysis, and impact assessment—while keeping direct source verification mandatory and never blocking when graph tooling is absent. Core Spine rules live in [SKILL.md](../SKILL.md).
 
 ---
 
