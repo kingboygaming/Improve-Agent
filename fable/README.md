@@ -70,3 +70,9 @@ Every optional capability has an explicit inline or static fallback defined in [
 - **Visual validation depends on live preview tools**: Without `browser_interaction`, UI/design verification is limited to source code, tokens, and tests—never claimed as live rendered inspection.
 - **Single-thread verification bias**: When `agent_delegation` is unavailable or skipped, adversarial verification runs in the same thread and discloses single-thread confirmation-bias limits candidly.
 - **External design craft slots**: `design-methodology.md` preserves three optional extension slots (Motion & Tactility, Layout & Typographic Rigor, Aesthetic Curation & Anti-Slop) because standalone external reference files are not bundled in this package.
+
+
+## Embedded Graphify (Internal Subsystem)
+- FABLE vendors the official Graphify engine source at modules/graphify/engine/graphify/ (see modules/graphify/engine/UPSTREAM_PROVENANCE.txt and licenses).
+- No separate Graphify skill/install required. FABLE uses this internal engine automatically for relevant codebase-intel tasks and falls back to targeted source inspection when unavailable.
+- Setup (optional, for engine runtime): run modules/graphify/setup.ps1 to create modules/graphify/.venv and install pinned deps. Do not commit .venv.

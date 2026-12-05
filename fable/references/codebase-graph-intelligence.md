@@ -25,7 +25,8 @@ Follow this sequence when exploring or modifying a non-trivial codebase:
 Probe the workspace before reading source directories wholesale:
 1. Identify project root, primary language(s)/framework(s), and existing documentation/manifests.
 2. Check for an existing codebase graph (`graphify-out/graph.json`, `graphify-out/GRAPH_REPORT.md`, `graphify-out/manifest.json`, `graphify-out/wiki/index.md`).
-3. Probe available Graphify execution paths:
+3. Probe available Graphify execution paths (prefer FABLE internal engine):
+   - **FABLE internal engine (default):** `modules/graphify/engine/graphify` via wrapper `modules/graphify/scripts/graphify_run.ps1|.cmd` or `python -m graphify` with `PYTHONPATH=<fable>/modules/graphify/engine` and `GRAPHIFY_PYTHON=<fable>/modules/graphify/.venv/Scripts/python.exe` (or env overrides `GRAPHIFY_ENGINE`/`GRAPHIFY_PYTHON`).
    - **MCP tools** (e.g., `query_graph`, `affected`, `get_node`, `get_neighbors`, `get_section`, `get_community`, `god_nodes`, `graph_stats`, `shortest_path`, `import_cycles`), if exposed by the host.
    - **CLI** (`graphify query`, `graphify path`, `graphify explain`, `graphify update`, `graphify hook status`), if on `PATH`.
    - **Python library + `networkx` fallback**: `graphify` package modules (`detect`, `serve`, `affected`, `benchmark`, `cluster`, `analyze`) or direct `networkx` traversal over `graphify-out/graph.json`. Note: AST extraction (`graphify.extract`) requires `tree-sitter` bindings; querying an existing `graph.json` requires only `networkx`.

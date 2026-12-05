@@ -159,7 +159,14 @@ def main() -> int:
     runner.check("README exists", readme_path.is_file(), str(readme_path))
     runner.check("references/ dir exists", refs_dir.is_dir(), str(refs_dir))
 
-    all_skill_mds = list(ROOT.rglob("SKILL.md"))
+    all_skill_mds = []
+    for p in ROOT.rglob("*"):
+        if p.is_file() and p.name.lower() == "skill.md":
+            rel = p.relative_to(ROOT).as_posix()
+            # Vendored upstream Graphify engine may contain its own skill.md; FABLE-owned package must still have exactly one.
+            if rel.startswith("modules/graphify/engine/"):
+                continue
+            all_skill_mds.append(p)
     runner.check(
         "Exactly one SKILL.md under canonical skill package",
         len(all_skill_mds) == 1 and all_skill_mds[0] == skill_path,

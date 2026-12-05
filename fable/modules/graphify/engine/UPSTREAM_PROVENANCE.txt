@@ -1,0 +1,6 @@
+Upstream: https://github.com/Graphify-Labs/graphify
+Commit: 32836e2b92d7e5e65f709f6d920e4c13af5e59f6
+Version/tag context: 0.9.126 (commit message: chore(release): 0.9.126 — schema 62, 20 community PRs)
+Vendored into: D:\Skills\fable\modules\graphify\engine\graphify (Python package source)
+Date vendored: 2026-12-05
+Scope: graphify/ Python package source + LICENSE/NOTICE files. Upstream skills/docs/tests not vendored as separate user-facing skill.
